@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalendarz polskiej sztuki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: intimate, a personal letter that opens into a gallery; each month its own room
+   IDEA: a museum after hours — a lamp that walks across the canvas and stops on what matters
+   PICTURE: the painting itself, pinned full-screen; the "camera" zooms to details with a lamp spotlight
+   COLOUR and TYPE: welcome = gallery wall + ink; each room takes the palette of its painting; Cormorant Garamond + Source Serif 4
+   LAYOUT: hash-routed rooms (#start, #styczen, #luty…); scrollytelling with sticky canvas and floating text cards */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f0,#121110);--ink:light-dark(#1a1714,#ece6dd);--mute:light-dark(#6b625a,#a69c90);--line:light-dark(#d9d3ca,#2e2a26);--red:#b3261e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.room{display:none}.room.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ WSTĘP ============ -->
+<style>
+#start .letter{max-width:680px;margin:0 auto;padding:clamp(48px,9vw,120px) max(6vw,20px) 40px}
+#start .kicker{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--mute);margin:0 0 18px}
+#start h1{font-size:clamp(40px,7vw,64px);margin-bottom:36px}
+#start .letter p{margin:0 0 1.15em}
+#start .letter p:first-of-type::first-letter{font-family:"Cormorant Garamond",serif;font-size:4.2em;float:left;line-height:.8;padding:.08em .1em 0 0;color:var(--red)}
+#start .q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(24px,3.4vw,30px);line-height:1.3;margin:1.4em 0;padding-left:22px;border-left:1px solid var(--red)}
+#start .year{max-width:1100px;margin:0 auto;padding:40px max(6vw,20px) 100px}
+#start .year h2{font-size:clamp(30px,4vw,40px);margin-bottom:8px}
+#start .year>p{color:var(--mute);margin:0 0 28px;max-width:60ch}
+.months{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.months li{background:var(--bg);min-height:120px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.months .n{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600}
+.months .s{font-size:14px;color:var(--mute)}
+.months a{text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;margin:-16px;padding:16px;min-height:120px;flex:1;background:var(--tb);color:#efe6dc;transition:background .3s}
+.months a:hover,.months a:focus-visible{background:var(--th);outline:none}
+.months a .s{color:var(--ts)}
+</style>
+<section id="start" class="room" aria-label="Wstęp">
+  <article class="letter">
+    <p class="kicker">Kalendarz · 12 obrazów · 12 historii</p>
+    <h1>Zanim zaczniesz oglądać</h1>
+    <p>Jeśli to czytasz, to znaczy, że masz mój kalendarz. A skoro go masz, to znaczy, że jesteś dla mnie kimś ważnym.</p>
+    <p>Jeśli dodatkowo ciekawość skłoniła Cię do zeskanowania kodu QR, to być może lubisz zaglądać nieco głębiej. Mam więc nadzieję, że zechcesz nie tylko przyjrzeć się obrazom, które dla Ciebie wybrałam, ale również poznać historie, które się za nimi kryją.</p>
+    <p>Przywykliśmy do tego, by zachwycać się sztuką, ale w poszukiwaniu piękna tak często kierujemy wzrok gdzieś daleko, a historię malarstwa poznajemy poprzez dzieła włoskich i niderlandzkich mistrzów.</p>
+    <p class="q">A może czas już spojrzeć uważniej na to, co od zawsze było tuż obok nas?</p>
+    <p>Polska sztuka jest pełna niezwykłych osobowości. Ludzi, którzy mieli odwagę patrzeć na świat inaczej, kwestionować to, co oczywiste, i nadawać formę temu, co trudne do wyrażenia słowami. Za ich dziełami kryją się nie tylko talent i wyobraźnia, lecz także fascynujące historie życia.</p>
+    <p>Chciałabym, aby ten kalendarz był czymś więcej niż zbiorem obrazów, aby był też sposobem na dostrzeżenie piękna w tym, co nasze, na poczucie dumy z polskich artystów, a może nawet pozwolił odkryć czyjąś twórczość i poznać coś nowego.</p>
+  </article>
+  <section class="year" aria-label="Miesiące">
+    <h2>Co Cię czeka</h2>
+    <p>Każdy miesiąc to osobna sala. Przewijaj powoli – obraz sam pokaże Ci, gdzie patrzeć.</p>
+    <ul class="months" id="months"></ul>
+  </section>
+</section>
+
+<!-- ============ WSPÓLNY SZKIELET SAL ============ -->
+<style>
+.hall{background:var(--hb);color:var(--hi)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:0;background:var(--hb)}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform 1.6s cubic-bezier(.65,0,.25,1),opacity 1.2s;will-change:transform;opacity:0}
+.cam.ready{opacity:1}
+.cam img,.cam svg{display:block;position:absolute;inset:0;width:100%;height:100%}
+.lamp{position:absolute;inset:0;pointer-events:none;transition:opacity 1.2s;opacity:0;
+  background:radial-gradient(circle at var(--x,50%) var(--y,50%),transparent 0,transparent var(--r,160px),var(--shade) calc(var(--r,160px)*2.1));animation:flicker 4s infinite}
+@keyframes flicker{0%,100%{filter:brightness(1)}47%{filter:brightness(1.04)}52%{filter:brightness(.95)}}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,var(--hb));pointer-events:none;transition:opacity 1s}
+.steps{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh}
+.step{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:flex-end;padding:0 max(5vw,16px)}
+.step.left{justify-content:flex-start}
+.card{max-width:430px;background:var(--cb);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(239,230,220,.12);padding:26px 28px;transform:translateY(16px);transition:transform .8s,box-shadow .8s}
+.step.act .card{transform:none}
+.card .no{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--acc);font-size:19px}
+.card h3{font-size:clamp(28px,3.4vw,36px);margin:4px 0 12px}
+.card p{margin:0 0 .8em;font-size:16.5px}.card p:last-child{margin:0}
+.card em{color:var(--soft);font-style:italic}
+.card small{display:block;font-size:13px;color:var(--hm);margin-top:10px}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 max(5vw,16px) 9vh;background:linear-gradient(0deg,color-mix(in srgb,var(--hb) 88%,transparent),transparent 55%)}
+.hero .m{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--acc);margin:0}
+.hero h1{font-size:clamp(56px,10vw,120px);letter-spacing:-.01em;text-shadow:0 2px 30px rgba(0,0,0,.6);max-width:9ch}
+.hero .full{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(19px,2.4vw,24px);max-width:34ch;margin:10px 0 14px;text-shadow:0 1px 14px #000}
+.hero .meta{font-size:14px;color:var(--hm);margin:0}
+.hero .hint{margin-top:26px;font-size:14px;color:var(--hm);display:flex;gap:10px;align-items:center}
+.hero .hint i{width:1px;height:38px;background:linear-gradient(var(--acc),transparent);animation:drip 2.2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:bottom}}
+.prose{position:relative;z-index:1;background:var(--hb);padding:clamp(56px,9vw,120px) max(6vw,20px)}
+.prose .in{max-width:640px;margin:0 auto}
+.prose h2{font-size:clamp(32px,4.4vw,46px);margin-bottom:22px}
+.prose p{margin:0 0 1.1em}
+.quote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(24px,3.2vw,30px);line-height:1.3;color:var(--soft);margin:1.4em 0;padding-left:22px;border-left:1px solid var(--acc)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin:26px 0;font-size:15.5px;border-top:1px solid var(--hl);padding-top:18px}
+.facts dt{color:var(--hm)}.facts dd{margin:0}
+.nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:48px 0 0;padding-top:24px;border-top:1px solid var(--hl)}
+.nav a,.nav span{font-family:"Cormorant Garamond",serif;font-size:22px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{color:var(--acc)}
+.nav span{color:var(--hm);font-style:italic;opacity:.7}
+.dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:5;display:none;flex-direction:column;gap:10px}
+.dots.on{display:flex}
+.dots button{width:12px;height:12px;border-radius:50%;border:1px solid var(--soft);background:transparent;padding:0;cursor:pointer;position:relative}
+.dots button::after{content:"";position:absolute;inset:-16px}
+.dots button.on{background:var(--acc);border-color:var(--acc)}
+.dots button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (max-width:760px){
+  .step,.step.left{justify-content:center;align-items:flex-end;padding-bottom:4vh}
+  .card{padding:20px;max-width:none;width:100%}
+  .dots{right:6px}
+}
+</style>
+
+<!-- ============ STYCZEŃ · STAŃCZYK ============ -->
+<style>
+#styczen{--hb:#0d0907;--hi:#efe6dc;--hm:#b3a596;--hl:#2e2420;--acc:#e07a5f;--soft:#f1c9b8;--cb:rgba(14,10,8,.95);--shade:rgba(8,5,4,.82)}
+</style>
+<section id="styczen" class="room hall" aria-label="Styczeń – Jan Matejko, Stańczyk">
+  <div class="stage" aria-hidden="true"></div>
+  <div class="steps">
+    <header class="hero">
+      <p class="m">Styczeń · Jan Matejko</p>
+      <h1>Stańczyk</h1>
+      <p class="full">„Stańczyk w czasie balu na dworze królowej Bony wobec straconego Smoleńska”</p>
+      <p class="meta">1862 · olej na płótnie · 88 × 120 cm · Muzeum Narodowe w Warszawie</p>
+      <p class="hint"><i></i>Przewiń, a lampa poprowadzi Cię po obrazie</p>
+    </header>
+  </div>
+  <section class="prose">
+    <div class="in">
+      <h2>Błazen, który rozumiał więcej niż dwór</h2>
+      <p>Stańczyk był nadwornym błaznem króla Zygmunta Starego w XVI wieku. Błazen mógł mówić to, czego nie wypadało mówić nikomu innemu – i Stańczyk z tego korzystał. Zapamiętano go jako człowieka ciętego dowcipu, który w żartach przemycał gorzką prawdę o państwie.</p>
+      <p>Najsłynniejsza anegdota łączy go właśnie ze Smoleńskiem. Gdy król współczuł mu poszarpanego stroju, Stańczyk miał odpowiedzieć:</p>
+      <p class="quote">„Barziej królu ciebie drą aniż mnie. Anoć wydarto Smoleńsk, a przecię milczysz”.</p>
+      <p>Smoleńsk – potężna twierdza na wschodniej granicy – w 1514 roku padł łupem wojsk moskiewskich. Matejko, mając zaledwie 24 lata, uczynił z tej straty temat obrazu, który do dziś jest jednym z najbardziej rozpoznawalnych dzieł polskiego malarstwa. Przewiń dalej i przyjrzyj się szczegółom.</p>
+    </div>
+  </section>
+  <div class="tour"></div>
+  <section class="prose">
+    <div class="in">
+      <h2>Dlaczego właśnie w 1862 roku?</h2>
+      <p>Polska od kilkudziesięciu lat nie istniała na mapie. W 1861 roku w Warszawie rosyjskie wojsko strzelało do manifestantów – Matejko, pracując nad „Stańczykiem”, otrzymał fotografie pięciu zabitych. Wkrótce potem zaczął malować „Kazanie Skargi”, kolejny obraz o ostrzeżeniach, których nikt nie chce słuchać.</p>
+      <p>Rok po ukończeniu „Stańczyka”, w styczniu 1863 roku, wybuchło powstanie styczniowe. Obraz o człowieku, który jako jedyny widzi nadchodzącą katastrofę, gdy wszyscy wokół tańczą, był więc pytaniem zadanym współczesnym Matejce. I wciąż pozostaje pytaniem do nas: kim jesteśmy, gdy dzieje się coś ważnego – tym, który myśli, czy tym, który tańczy?</p>
+      <dl class="facts">
+        <dt>Autor</dt><dd>Jan Matejko (1838–1893)</dd>
+        <dt>Rok</dt><dd>1862</dd>
+        <dt>Technika</dt><dd>olej na płótnie, 88 × 120 cm</dd>
+        <dt>Gdzie zobaczyć</dt><dd>Muzeum Narodowe w Warszawie</dd>
+      </dl>
+      <nav class="nav" aria-label="Nawigacja między miesiącami">
+        <a href="#start">← Wstęp</a>
+        <a href="#luty">Luty →</a>
+      </nav>
+    </div>
+  </section>
+</section>
+
+<!-- ============ LUTY · SZAŁ UNIESIEŃ ============ -->
+<style>
+#luty{--hb:#110c07;--hi:#efe8da;--hm:#b6a78f;--hl:#33291d;--acc:#d9a94e;--soft:#f0dcb0;--cb:rgba(17,12,7,.95);--shade:rgba(10,7,4,.84)}
+#luty .hero h1{font-size:clamp(52px,9vw,112px)}
+.cuts line{fill:none;stroke:#f3ead6;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;filter:drop-shadow(0 0 3px rgba(0,0,0,.9));transition:stroke-dashoffset .22s ease-in,opacity .1s}
+.cutting .cuts line{stroke-dashoffset:0;opacity:1}
+.scarred .cuts line{stroke-dashoffset:0;opacity:.45;stroke-width:3;transition:opacity 1.2s,stroke-width 1.2s}
+.flash{position:absolute;inset:0;background:#f3ead6;opacity:0;pointer-events:none}
+.cutting .flash{animation:flash 3.2s steps(1) 1}
+@keyframes flash{0%,5.4%,11%,16.6%,22%,27.8%,33.4%,39%,44.6%,50%,55.8%,61.4%,67%,72.6%,78%,83.8%{opacity:.07}2%,8%,13%,19%,25%,30%,36%,42%,47%,53%,58%,64%,70%,75%,81%,86%,100%{opacity:0}}
+</style>
+<section id="luty" class="room hall" aria-label="Luty – Władysław Podkowiński, Szał uniesień">
+  <div class="stage" aria-hidden="true"></div>
+  <div class="steps">
+    <header class="hero">
+      <p class="m">Luty · Władysław Podkowiński</p>
+      <h1>Szał uniesień</h1>
+      <p class="full">Znany też po prostu jako „Szał”</p>
+      <p class="meta">1894 · olej na płótnie · 310 × 275 cm · Muzeum Narodowe w Krakowie</p>
+      <p class="hint"><i></i>Przewiń, a lampa poprowadzi Cię po obrazie</p>
+    </header>
+  </div>
+  <section class="prose">
+    <div class="in">
+      <h2>Wystawa jednego obrazu</h2>
+      <p>18 marca 1894 roku w warszawskiej Zachęcie otwarto niezwykłą wystawę – pokazywano na niej tylko jeden obraz. W osobnej sali zawisło ogromne płótno: ponad trzy metry wysokości, naga kobieta na rozszalałym, czarnym koniu.</p>
+      <p>Pierwszego dnia przyszło ponad tysiąc osób, a w ciągu pięciu tygodni sprzedano ponad dwanaście tysięcy biletów. Mówiono o skandalu, choć oburzonych głosów było w rzeczywistości niewiele – większość krytyków i widzów przyjęła obraz z entuzjazmem.</p>
+      <p>Podkowiński miał wtedy 28 lat. Za płótnem kryła się – jak szeptano – nieszczęśliwa miłość. W 1892 roku malarz zakochał się w Ewie Kotarbińskiej, pianistce, żonie swojego przyjaciela. Odrzuciła go.</p>
+      <p class="quote">Czy to ona jest kobietą na koniu? Nigdy tego nie potwierdzono. Ale ta plotka odegra jeszcze swoją rolę.</p>
+    </div>
+  </section>
+  <div class="tour"></div>
+  <section class="prose">
+    <div class="in">
+      <h2>Ostatnia zima</h2>
+      <p>Niecały rok po wystawie, 5 stycznia 1895 roku, Podkowiński zmarł w swojej warszawskiej pracowni. Chorował na gruźlicę i – jak relacjonowano – sam pogarszał swój stan, głodząc się i narażając na przeziębienia. Miał 28 lat. Jego ostatnią, nieukończoną kompozycją był „Marsz żałobny Chopina”.</p>
+      <p>„Szał uniesień” przetrwał swojego twórcę. Wystawę z 1894 roku uważa się za moment narodzin Młodej Polski – epoki, w której sztuka zaczęła mówić o emocjach, symbolach i tym, co ukryte w duszy. Dziś obraz można zobaczyć w Galerii Sztuki Polskiej XIX wieku w Sukiennicach w Krakowie.</p>
+      <dl class="facts">
+        <dt>Autor</dt><dd>Władysław Podkowiński (1866–1895)</dd>
+        <dt>Rok</dt><dd>1894</dd>
+        <dt>Technika</dt><dd>olej na płótnie, 310 × 275 cm</dd>
+        <dt>Gdzie zobaczyć</dt><dd>Muzeum Narodowe w Krakowie, Sukiennice</dd>
+      </dl>
+      <nav class="nav" aria-label="Nawigacja między miesiącami">
+        <a href="#styczen">← Styczeń</a>
+        <a href="#marzec">Marzec →</a>
+      </nav>
+    </div>
+  </section>
+</section>
+
+<!-- ============ MARZEC · BOCIANY ============ -->
+<style>
+#marzec{--hb:#e8eef0;--hi:#1b2a30;--hm:#56676d;--hl:#c9d6da;--acc:#a04a2a;--soft:#2f5f74;--cb:rgba(248,250,251,.97);--shade:rgba(232,238,240,.6)}
+#marzec .hero h1,#marzec .hero .full{text-shadow:0 1px 18px rgba(255,255,255,.9)}
+#marzec .card{border-color:rgba(27,42,48,.12);box-shadow:0 10px 40px rgba(27,42,48,.12)}
+#marzec .dots button{border-color:#2f5f74}
+#marzec .veil{background:linear-gradient(180deg,transparent 62%,var(--hb) 98%)}
+</style>
+<section id="marzec" class="room hall" aria-label="Marzec – Józef Chełmoński, Bociany">
+  <div class="stage" aria-hidden="true"></div>
+  <div class="steps">
+    <header class="hero">
+      <p class="m">Marzec · Józef Chełmoński</p>
+      <h1>Bociany</h1>
+      <p class="full">Chwila, w której cała praca staje, bo nad polem przelatują ptaki</p>
+      <p class="meta">1900 · olej na płótnie · 150 × 198 cm · Muzeum Narodowe w Warszawie</p>
+      <p class="hint"><i></i>Przewiń, a lampa poprowadzi Cię po obrazie</p>
+    </header>
+  </div>
+  <section class="prose">
+    <div class="in">
+      <h2>Paryż, a potem Kuklówka</h2>
+      <p>Realizm Chełmońskiego długo nie podobał się polskim krytykom. Przez wiele lat malarz mieszkał więc w Paryżu – tam jego obrazy sprzedawały się szybko i zdobywały nagrody.</p>
+      <p>W 1887 roku wrócił jednak do kraju, a w 1889 osiadł na stałe w Kuklówce Zarzecznej na Mazowszu. Za pieniądze zarobione za granicą kupił skromny dworek i odtąd malował to, co miał za oknem: płaskie pola, ciężkie niebo, łąki i – przede wszystkim – ptaki. Czajki, żurawie, kuropatwy, kurki wodne, bociany.</p>
+      <p>Ludzi na jego późnych obrazach jest niewielu. Tym bardziej warto przyjrzeć się tym dwóm.</p>
+    </div>
+  </section>
+  <div class="tour"></div>
+  <section class="prose">
+    <div class="in">
+      <h2>Obraz, który zna każdy</h2>
+      <p>„Bociany” pokazano w warszawskiej Zachęcie w 1901 roku. Tym razem krytycy i publiczność byli zgodni: chwalono nastrój obrazu i to, jak oddaje on polską przyrodę i polską wieś.</p>
+      <p>Z czasem obraz stał się czymś więcej niż dziełem sztuki – trafił do podręczników, kalendarzy i na ściany niezliczonych domów, w reprodukcjach. Mało który polski obraz jest tak rozpoznawalny.</p>
+      <p>Chełmoński mieszkał w Kuklówce aż do śmierci. Zmarł tam 6 kwietnia 1914 roku – wiosną, gdy bociany wracają.</p>
+      <dl class="facts">
+        <dt>Autor</dt><dd>Józef Chełmoński (1849–1914)</dd>
+        <dt>Rok</dt><dd>1900</dd>
+        <dt>Technika</dt><dd>olej na płótnie, 150 × 198 cm</dd>
+        <dt>Gdzie zobaczyć</dt><dd>Muzeum Narodowe w Warszawie</dd>
+      </dl>
+      <nav class="nav" aria-label="Nawigacja między miesiącami">
+        <a href="#luty">← Luty</a>
+        <a href="#kwiecien">Kwiecień →</a>
+      </nav>
+    </div>
+  </section>
+</section>
+
+<!-- ============ KWIECIEŃ · TĘCZA II ============ -->
+<style>
+#kwiecien{--hb:#edf3fa;--hi:#13213a;--hm:#52617a;--hl:#cbd8e8;--acc:#c2410c;--soft:#1f4e8c;--cb:rgba(251,253,255,.97);--shade:rgba(237,243,250,.55)}
+#kwiecien .hero h1,#kwiecien .hero .full{text-shadow:0 1px 18px rgba(255,255,255,.95)}
+#kwiecien .hero h1::after{content:"";display:block;width:min(260px,60vw);height:6px;margin-top:14px;border-radius:3px;background:linear-gradient(90deg,#e53935,#fb8c00,#fdd835,#43a047,#1e88e5,#5e35b1)}
+#kwiecien .card{border-color:rgba(19,33,58,.1);box-shadow:0 10px 40px rgba(19,33,58,.12)}
+#kwiecien .dots button{border-color:#1f4e8c}
+#kwiecien .veil{background:linear-gradient(180deg,transparent 62%,var(--hb) 98%)}
+</style>
+<section id="kwiecien" class="room hall" aria-label="Kwiecień – Rafał Olbiński, Tęcza II">
+  <div class="stage" aria-hidden="true"></div>
+  <div class="steps">
+    <header class="hero">
+      <p class="m">Kwiecień · Rafał Olbiński</p>
+      <h1>Tęcza II</h1>
+      <p class="full">Kwiecień plecień, bo przeplata trochę zimy, trochę lata – a ktoś musi namalować tęczę</p>
+      <p class="meta">inkografia na papierze · edycja 20 egzemplarzy · 24 × 31 cm</p>
+      <p class="hint"><i></i>Przewiń, a lampa poprowadzi Cię po obrazie</p>
+    </header>
+  </div>
+  <section class="prose">
+    <div class="in">
+      <h2>Architekt, który został poetą obrazu</h2>
+      <p>Rafał Olbiński urodził się w 1943 roku w Kielcach. Studiował architekturę na Politechnice Warszawskiej, ale zamiast domów zaczął projektować plakaty i ilustracje – najpierw dla pisma „Jazz Forum”.</p>
+      <p>W 1981 roku wyjechał do Stanów Zjednoczonych i szybko zdobył tam uznanie jako ilustrator i malarz. Od 1985 roku wykłada w nowojorskiej School of Visual Arts. Jego prace publikowały „The New York Times”, „Newsweek” i „Der Spiegel”, a w 1994 roku w Paryżu otrzymał Prix Savignac za najbardziej niezapomniany plakat świata. Jest uważany za jednego z najważniejszych przedstawicieli Polskiej Szkoły Plakatu.</p>
+      <p>Jego malarstwo łączy realizm formy z surrealistycznym podejściem do treści: wszystko jest namalowane precyzyjnie i „prawdziwie”, a jednak dzieje się coś, co nie mogłoby się wydarzyć.</p>
+    </div>
+  </section>
+  <div class="tour"></div>
+  <section class="prose">
+    <div class="in">
+      <h2>Podwójne dno</h2>
+      <p>Olbiński powtarza, że dobry plakat i dobry obraz najpierw muszą zatrzymać widza, a potem mieć podwójne dno – coś przekazać.</p>
+      <p class="quote">Pierwsze dno „Tęczy” jest pogodne: człowiek maluje tęczę. Drugie każdy odnajduje sam.</p>
+      <p>Może to obraz o artyście, który nie czeka, aż piękno się zdarzy, tylko wspina się po nie z pędzlem w ręku? Może o tym, że nadzieję trzeba czasem namalować samemu? A może po prostu o kwietniu – miesiącu, w którym po każdym deszczu warto spojrzeć w górę.</p>
+      <dl class="facts">
+        <dt>Autor</dt><dd>Rafał Olbiński (ur. 1943)</dd>
+        <dt>Technika</dt><dd>inkografia na papierze, edycja XX egz.</dd>
+        <dt>Wymiary</dt><dd>24 × 31 cm (kompozycja)</dd>
+      </dl>
+      <nav class="nav" aria-label="Nawigacja między miesiącami">
+        <a href="#marzec">← Marzec</a>
+        <a href="#maj">Maj →</a>
+      </nav>
+    </div>
+  </section>
+</section>
+
+<!-- ============ MAJ · EROZJA ============ -->
+<style>
+#maj{--hb:#22150f;--hi:#f5e9dc;--hm:#c4ad98;--hl:#3d2a20;--acc:#e3a44a;--soft:#d3dfa4;--cb:rgba(34,21,15,.95);--shade:rgba(24,14,9,.78)}
+#maj .hero{background:linear-gradient(90deg,rgba(34,21,15,.75),rgba(34,21,15,0) 65%),linear-gradient(0deg,rgba(34,21,15,.6),transparent 45%)}
+</style>
+<section id="maj" class="room hall" aria-label="Maj – Jacek Yerka, Erozja">
+  <div class="stage" aria-hidden="true"></div>
+  <div class="steps">
+    <header class="hero">
+      <p class="m">Maj · Jacek Yerka</p>
+      <h1>Erozja</h1>
+      <p class="full">Miasto, które ludzkie kroki wyżłobiły jak rzeka skałę</p>
+      <p class="meta">inkografia · edycja 19 egzemplarzy · 60 × 54 cm</p>
+      <p class="hint"><i></i>Przewiń, a lampa poprowadzi Cię po obrazie</p>
+    </header>
+  </div>
+  <section class="prose">
+    <div class="in">
+      <h2>Jacek Kowalski, który został Yerką</h2>
+      <p>Urodził się w 1952 roku w Toruniu, w rodzinie artystów – oboje rodzice skończyli Wydział Sztuk Pięknych toruńskiego uniwersytetu. Sam też tam studiował i specjalizował się w grafice.</p>
+      <p>Profesorowie namawiali go, by malował nowocześniej, bardziej abstrakcyjnie. Nie posłuchał. Został przy precyzyjnej, drobiazgowej technice, przypominającej dawnych mistrzów flamandzkich – ale zaczął tworzyć pod innym nazwiskiem. Tak Jacek Kowalski stał się Jackiem Yerką.</p>
+      <p>Dziś jest jednym z najbardziej znanych polskich malarzy realizmu magicznego. W 1995 roku otrzymał World Fantasy Award dla najlepszego artysty, a jego obrazy zainspirowały amerykańskiego pisarza Harlana Ellisona do napisania zbioru opowiadań. Bogactwo szczegółów sprawia, że w ciągu roku powstaje najwyżej kilkanaście jego obrazów.</p>
+    </div>
+  </section>
+  <div class="tour"></div>
+  <section class="prose">
+    <div class="in">
+      <h2>Codzienność widziana inaczej</h2>
+      <p>Yerka powtarza, że jego inspiracje od lat są te same: codzienność, przedmioty wokół, pogoda, miejsca dostrzeżone przelotnie, gdy przechodzi obok albo przejeżdża samochodem.</p>
+      <p class="quote">„Kiedy próbuję wykorzystać elementy architektury, zawsze przymykam oczy i widzę fragmenty toruńskiej starówki”.</p>
+      <p>Te same ceglane mury, baszty i dachówki wracają w „Erozji” – tylko że świat, który znamy, został tu przekształcony przez wyobraźnię.</p>
+      <dl class="facts">
+        <dt>Autor</dt><dd>Jacek Yerka (ur. 1952)</dd>
+        <dt>Technika</dt><dd>inkografia, edycja 19 egz.</dd>
+        <dt>Wymiary</dt><dd>60 × 54 cm</dd>
+      </dl>
+      <nav class="nav" aria-label="Nawigacja między miesiącami">
+        <a href="#kwiecien">← Kwiecień</a>
+        <a href="#czerwiec">Czerwiec →</a>
+      </nav>
+    </div>
+  </section>
+</section>
+
+<!-- ============ CZERWIEC · FRYNE ============ -->
+<style>
+#czerwiec{--hb:#eef2f4;--hi:#18222b;--hm:#56626c;--hl:#ccd6dc;--acc:#b4532a;--soft:#1d5fa8;--cb:rgba(250,251,252,.97);--shade:rgba(238,242,244,.55)}
+#czerwiec .hero h1,#czerwiec .hero .full{text-shadow:0 1px 18px rgba(255,255,255,.95)}
+#czerwiec .card{border-color:rgba(24,34,43,.1);box-shadow:0 10px 40px rgba(24,34,43,.12)}
+#czerwiec .dots button{border-color:#1d5fa8}
+#czerwiec .veil{background:linear-gradient(180deg,transparent 62%,var(--hb) 98%)}
+#czerwiec .hero h1{max-width:16ch;font-size:clamp(38px,5.6vw,72px)}
+#czerwiec .hero{background:linear-gradient(90deg,rgba(238,242,244,.85),rgba(238,242,244,0) 60%),linear-gradient(0deg,rgba(238,242,244,.9),transparent 50%)}
+@media(max-width:760px){#czerwiec .hero{background:linear-gradient(0deg,rgba(238,242,244,.97) 30%,transparent 70%)}}
+</style>
+<section id="czerwiec" class="room hall" aria-label="Czerwiec – Henryk Siemiradzki, Fryne na święcie Posejdona w Eleusis">
+  <div class="stage" aria-hidden="true"></div>
+  <div class="steps">
+    <header class="hero">
+      <p class="m">Czerwiec · Henryk Siemiradzki</p>
+      <h1>Fryne na święcie Posejdona w&nbsp;Eleusis</h1>
+      <p class="full">Chwila przed wejściem do morza, która stała się legendą</p>
+      <p class="meta">1889 · olej na płótnie · 390 × 763,5 cm · Państwowe Muzeum Rosyjskie w Petersburgu</p>
+      <p class="hint"><i></i>Przewiń, a lampa poprowadzi Cię po obrazie</p>
+    </header>
+  </div>
+  <section class="prose">
+    <div class="in">
+      <h2>Legenda o Fryne</h2>
+      <p>Fryne była heterą – wykształconą, niezależną kurtyzaną – żyjącą w Grecji w IV wieku przed naszą erą. Słynęła z urody tak wielkiej, że opowiadano o niej anegdoty jeszcze setki lat później.</p>
+      <p>Jedną z nich zapisał grecki pisarz Atenajos. Według niego Fryne rzadko pokazywała się nago i nie chodziła do publicznych łaźni. Ale podczas święta w Eleusis, na oczach Greków przybyłych ze wszystkich stron, zdjęła płaszcz, rozpuściła włosy i weszła do morza.</p>
+      <p>Ten widok miał natchnąć dwóch największych artystów epoki: malarza Apellesa, który namalował Afrodytę wynurzającą się z morza, i rzeźbiarza Praksytelesa, który wyrzeźbił słynną Afrodytę z Knidos.</p>
+      <p>Siemiradzki pokazuje moment tuż przed kąpielą.</p>
+    </div>
+  </section>
+  <div class="tour"></div>
+  <section class="prose">
+    <div class="in">
+      <h2>Polak z Rzymu</h2>
+      <p>Henryk Siemiradzki urodził się w 1843 roku w polskiej rodzinie pod Charkowem. Większość twórczego życia spędził w Rzymie, gdzie stał się jednym z najsłynniejszych malarzy antyku swoich czasów.</p>
+      <p>W 1879 roku podarował swój monumentalny obraz „Pochodnie Nerona” rodzącemu się wtedy Muzeum Narodowemu w Krakowie – ten dar stał się impulsem do jego powstania. Projektował też słynne kurtyny teatralne dla Krakowa i Lwowa.</p>
+      <p>„Fryne” wywołała w Petersburgu taki zachwyt, że car Aleksander III kupił ją za ogromną sumę 50 000 rubli w złocie. Obraz znalazł się wśród pierwszych dzieł nowo tworzonego Muzeum Rosyjskiego i wisi tam do dziś. Może Polska go kiedyś odzyska z powrotem?</p>
+      <p>Siemiradzki zmarł w 1902 roku. Spoczywa w krypcie zasłużonych na Skałce w Krakowie.</p>
+      <dl class="facts">
+        <dt>Autor</dt><dd>Henryk Siemiradzki (1843–1902)</dd>
+        <dt>Rok</dt><dd>1889</dd>
+        <dt>Technika</dt><dd>olej na płótnie, 390 × 763,5 cm</dd>
+        <dt>Gdzie zobaczyć</dt><dd>Państwowe Muzeum Rosyjskie, Petersburg</dd>
+      </dl>
+      <nav class="nav" aria-label="Nawigacja między miesiącami">
+        <a href="#maj">← Maj</a>
+        <a href="#lipiec">Lipiec →</a>
+      </nav>
+    </div>
+  </section>
+</section>
+
+<!-- ============ LIPIEC · WIANKI ============ -->
+<style>
+#lipiec{--hb:#0d1a2a;--hi:#f1ece2;--hm:#a9b6c4;--hl:#22344a;--acc:#f07a45;--soft:#f5d36b;--cb:rgba(13,26,42,.95);--shade:rgba(8,16,28,.78)}
+#lipiec .hero h1{max-width:14ch;font-size:clamp(42px,6.4vw,84px)}
+#lipiec .hero{background:linear-gradient(90deg,rgba(13,26,42,.8),rgba(13,26,42,0) 60%),linear-gradient(0deg,rgba(13,26,42,.75),transparent 50%)}
+</style>
+<section id="lipiec" class="room hall" aria-label="Lipiec – Zofia Stryjeńska, Puszczanie wianków na Wiśle">
+  <div class="stage" aria-hidden="true"></div>
+  <div class="steps">
+    <header class="hero">
+      <p class="m">Lipiec · Zofia Stryjeńska</p>
+      <h1>Puszczanie wianków na Wiśle</h1>
+      <p class="full">Najkrótsza noc w roku, świece na wodzie i wróżba o miłości</p>
+      <p class="meta">ok. 1950–52 · tempera i gwasz na płótnie naklejonym na tekturę · 71,5 × 90,5 cm</p>
+      <p class="hint"><i></i>Przewiń, a lampa poprowadzi Cię po obrazie</p>
+    </header>
+  </div>
+  <section class="prose">
+    <div class="in">
+      <h2>Księżniczka sztuki polskiej</h2>
+      <p>Zofia Stryjeńska urodziła się w 1891 roku w Krakowie jako Zofia Lubańska. W 1911 roku, mając dwadzieścia lat, wyjechała na studia do Akademii w Monachium – w chłopięcym przebraniu i pod imieniem brata, jako Tadeusz Grzymała, bo kobiet tam wtedy nie przyjmowano.</p>
+      <p>W dwudziestoleciu międzywojennym była jedną z najsłynniejszych polskich artystek. Na wystawie sztuki dekoracyjnej w Paryżu w 1925 roku zdobyła aż cztery nagrody Grand Prix – za malarstwo, plakat, tkaniny i ilustracje. Jej żywiołowe, kolorowe kompozycje łączyły art déco z polskim folklorem: tańcami, obrzędami, strojami ludowymi.</p>
+      <p>Jednym z jej ulubionych tematów był rok obrzędowy. Wianki namalowała już w 1931 roku w cyklu „Obrzędy polskie”. Do tego tematu wróciła po latach – już daleko od Wisły.</p>
+    </div>
+  </section>
+  <div class="tour"></div>
+  <section class="prose">
+    <div class="in">
+      <h2>Daleko od Wisły</h2>
+      <p>Po wojnie Stryjeńska wyjechała z Polski. Zamieszkała najpierw w Paryżu, potem w Genewie. Mimo ogromnej pracowitości przez całe życie zmagała się z biedą – na emigracji przenosiła się z miasta do miasta, uciekając przed wierzycielami.</p>
+      <p>„Puszczanie wianków na Wiśle” powstało właśnie wtedy, około 1950–52 roku. Zachował się dokument z paryskiego urzędu celnego z lutego 1952 roku, w którym artystka potwierdza, że namalowała ten obraz razem ze „Ślubem w Krakowie” dla księdza A. Szymanowskiego z Orchard Lake w Stanach Zjednoczonych.</p>
+      <p class="quote">Krakowska noc świętojańska, namalowana z pamięci, kilkaset kilometrów od Wisły.</p>
+      <p>Stryjeńska zmarła w Genewie w 1976 roku. Swoje życie opisała w pamiętnikach, wydanych pod tytułem „Chleb prawie że powszedni”.</p>
+      <dl class="facts">
+        <dt>Autorka</dt><dd>Zofia Stryjeńska (1891–1976)</dd>
+        <dt>Rok</dt><dd>ok. 1950–52</dd>
+        <dt>Technika</dt><dd>tempera i gwasz na płótnie naklejonym na tekturę, 71,5 × 90,5 cm</dd>
+      </dl>
+      <nav class="nav" aria-label="Nawigacja między miesiącami">
+        <a href="#czerwiec">← Czerwiec</a>
+        <a href="#sierpien">Sierpień →</a>
+      </nav>
+    </div>
+  </section>
+</section>
+
+<!-- ============ SIERPIEŃ · 1920 – SCYTHE ============ -->
+<style>
+#sierpien{--hb:#1f2321;--hi:#eee9df;--hm:#aab0a9;--hl:#353b37;--acc:#e05a4f;--soft:#e8cf8a;--cb:rgba(31,35,33,.95);--shade:rgba(20,23,21,.74)}
+#sierpien .hero{background:linear-gradient(90deg,rgba(31,35,33,.8),rgba(31,35,33,0) 60%),linear-gradient(0deg,rgba(31,35,33,.8),transparent 50%)}
+</style>
+<section id="sierpien" class="room hall" aria-label="Sierpień – Jakub Różalski, 1920 – Scythe">
+  <div class="stage" aria-hidden="true"></div>
+  <div class="steps">
+    <header class="hero">
+      <p class="m">Sierpień · Jakub Różalski</p>
+      <h1>1920 – Scythe</h1>
+      <p class="full">Żniwa, ułani i stalowe olbrzymy – historia, która mogła się wydarzyć</p>
+      <p class="meta">malarstwo cyfrowe · cykl „Świat 1920+”</p>
+      <p class="hint"><i></i>Przewiń, a lampa poprowadzi Cię po obrazie</p>
+    </header>
+  </div>
+  <section class="prose">
+    <div class="in">
+      <h2>Świat 1920+</h2>
+      <p>Jakub Różalski urodził się w 1981 roku w Koszalinie, studiował w Poznaniu, mieszka w Krakowie. W sieci znany jest jako Mr. Werewolf. Maluje cyfrowo, ale jego obrazy wyglądają jak płótna sprzed stu lat.</p>
+      <p>Jego najsłynniejszy projekt to „Świat 1920+” – alternatywna historia oparta na wojnie polsko-bolszewickiej, Bitwie Warszawskiej i trudnych realiach tamtych lat. Tyle że obok ułanów i chłopów chodzą po polach gigantyczne, dymiące maszyny kroczące.</p>
+      <p>Sam mówi, że po prostu zmieszał wszystko, co najbardziej kocha: alternatywną historię ulubionej epoki, wieś i jej atmosferę, dziewiętnastowieczne malarstwo, ogromne maszyny i dziką przyrodę.</p>
+      <p>Obrazy z tego cyklu zachwyciły amerykańskiego projektanta Jameya Stegmaiera. Tak powstała gra planszowa „Scythe” (2016) – jeden z największych sukcesów w historii Kickstartera, z około 130 ilustracjami Różalskiego. Później w świecie 1920+ osadzono też grę komputerową „Iron Harvest”.</p>
+    </div>
+  </section>
+  <div class="tour"></div>
+  <section class="prose">
+    <div class="in">
+      <h2>Sierpień 1920</h2>
+      <p>Prawdziwy sierpień 1920 roku przyniósł Polsce Bitwę Warszawską – zwycięstwo nad Armią Czerwoną, nazwane później „Cudem nad Wisłą”. Rozegrała się w samym środku lata, gdy na polach dojrzewało zboże.</p>
+      <p>Różalski nie maluje bitew wprost. Pokazuje zwykłych ludzi, którzy mimo wojny muszą zebrać plon – i maszyny, które przechodzą obok jak burza. Dlatego jego obrazy, choć pełne fantastyki, opowiadają o czymś bardzo prawdziwym.</p>
+      <p>Mówi, że wychował się na dziewiętnastowiecznym malarstwie – na Chełmońskim, Gierymskim i Brandcie – a swój warsztat doskonalił, studiując obrazy Kossaka i Chełmońskiego.</p>
+      <dl class="facts">
+        <dt>Autor</dt><dd>Jakub Różalski (ur. 1981)</dd>
+        <dt>Technika</dt><dd>malarstwo cyfrowe</dd>
+        <dt>Cykl</dt><dd>„Świat 1920+”</dd>
+      </dl>
+      <nav class="nav" aria-label="Nawigacja między miesiącami">
+        <a href="#lipiec">← Lipiec</a>
+        <a href="#wrzesien">Wrzesień →</a>
+      </nav>
+    </div>
+  </section>
+</section>
+
+<!-- ============ WRZESIEŃ · RUTKOWSKI ============ -->
+<style>
+#wrzesien{--hb:#141922;--hi:#eef0f3;--hm:#a3adbb;--hl:#2a3240;--acc:#f0a050;--soft:#9fcbff;--cb:rgba(20,25,34,.95);--shade:rgba(12,15,22,.74)}
+#wrzesien .hero{background:linear-gradient(90deg,rgba(20,25,34,.8),rgba(20,25,34,0) 60%),linear-gradient(0deg,rgba(20,25,34,.8),transparent 50%)}
+</style>
+<section id="wrzesien" class="room hall" aria-label="Wrzesień – Grzegorz Rutkowski, Dragon Valley">
+  <div class="stage" aria-hidden="true"></div>
+  <div class="steps">
+    <header class="hero">
+      <p class="m">Wrzesień · Grzegorz Rutkowski</p>
+      <h1>Dragon Valley</h1>
+      <p class="full">Mag na krawędzi urwiska i smok, który przelatuje tuż obok</p>
+      <p class="meta">2013 · malarstwo cyfrowe</p>
+      <p class="hint"><i></i>Przewiń, a lampa poprowadzi Cię po obrazie</p>
+    </header>
+  </div>
+  <section class="prose">
+    <div class="in">
+      <h2>Malarz smoków</h2>
+      <p>Grzegorz Rutkowski urodził się w 1988 roku w Zgorzelcu. Jest ilustratorem i twórcą grafik koncepcyjnych, a jego smoki, rycerze i magowie znają gracze na całym świecie.</p>
+      <p>Pracował dla CD Projekt Red przy „Wiedźminie”, dla Ubisoftu, Games Workshop, Blizzarda i Disneya. Ilustrował „Dungeons &amp; Dragons” i karty „Magic: The Gathering”, a także grę „Horizon Forbidden West”.</p>
+      <p>Maluje cyfrowo, w Photoshopie, ale korzysta z warsztatu dawnych mistrzów: klasycznej kompozycji, złotego światła, atmosferycznej perspektywy. Coraz częściej wraca też do farb olejnych i akryli.</p>
+    </div>
+  </section>
+  <div class="tour"></div>
+  <section class="prose">
+    <div class="in">
+      <h2>Bardziej znany niż Picasso</h2>
+      <p>W 2022 roku Rutkowski dowiedział się o sobie czegoś zaskakującego. Gdy pojawiły się popularne generatory obrazów oparte na sztucznej inteligencji, jego nazwisko stało się jednym z najczęściej wpisywanych poleceń – częściej niż Picasso czy Leonardo da Vinci. Wystarczyło dopisać „Greg Rutkowski”, by maszyna stworzyła obraz „w jego stylu”.</p>
+      <p>Artysta nigdy się na to nie zgodził. Mówił, że to przerażające: ktoś w pięć sekund tworzy obraz, posługując się jego nazwiskiem, a jego prawdziwe prace giną w zalewie kopii.</p>
+      <p class="quote">Dlatego warto patrzeć na oryginał – na obraz, który ktoś namalował ręką, dzień po dniu.</p>
+      <dl class="facts">
+        <dt>Autor</dt><dd>Grzegorz Rutkowski (ur. 1988)</dd>
+        <dt>Rok</dt><dd>2013</dd>
+        <dt>Technika</dt><dd>malarstwo cyfrowe</dd>
+      </dl>
+      <nav class="nav" aria-label="Nawigacja między miesiącami">
+        <a href="#sierpien">← Sierpień</a>
+        <a href="#pazdziernik">Październik →</a>
+      </nav>
+    </div>
+  </section>
+</section>
+
+<!-- ============ PAŹDZIERNIK · LILIA GEJDERICH ============ -->
+<style>
+#pazdziernik{--pb:light-dark(#fbfaf8,#14161c);--pi:light-dark(#1f2433,#e8e9ee);--pm:light-dark(#6a6f7d,#9da2b0);--pr:#b5525a;background:var(--pb);color:var(--pi)}
+#pazdziernik .wrap{min-height:100vh;min-height:100svh;max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,20px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);align-items:center}
+#pazdziernik figure{margin:0;display:flex;justify-content:center}
+#pazdziernik img{display:block;width:auto;max-width:100%;max-height:88vh;max-height:88svh;background:#fff;box-shadow:0 20px 60px rgba(31,36,51,.14);animation:ink 2.4s cubic-bezier(.3,.6,.2,1) both}
+@keyframes ink{0%{clip-path:circle(0% at 55% 55%);filter:blur(14px)}60%{filter:blur(2px)}100%{clip-path:circle(150% at 55% 55%);filter:blur(0)}}
+#pazdziernik .m{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--pr);margin:0 0 6px}
+#pazdziernik h1{font-size:clamp(44px,6.4vw,80px);margin:0 0 34px}
+#pazdziernik .txt p{font-size:clamp(17px,1.5vw,19px);line-height:1.7;margin:0 0 1.1em;max-width:58ch}
+#pazdziernik .txt p.big{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(24px,2.6vw,31px);line-height:1.3;border-left:1px solid var(--pr);padding-left:22px;margin:1.4em 0}
+#pazdziernik .nav{border-top:1px solid light-dark(#dcdde2,#2b2f3a);margin-top:40px}
+#pazdziernik .nav span{color:var(--pm)}
+#pazdziernik .nav a:hover,#pazdziernik .nav a:focus-visible{color:var(--pr)}
+@media(max-width:820px){#pazdziernik .wrap{grid-template-columns:minmax(0,1fr)}#pazdziernik img{max-height:72vh;max-height:72svh}}
+</style>
+<section id="pazdziernik" class="room" aria-label="Październik – Lilia Gejderich, Mrok oswojony">
+  <div class="wrap">
+    <figure><img src="mrok.jpg" alt="Lilia Gejderich, ilustracja z cyklu „Mrok oswojony”: idąca postać w chuście z czerwonymi kwiatami, namalowana tuszem" width="1200" height="1714"></figure>
+    <div class="txt">
+      <p class="m">Październik · Lilia Gejderich</p>
+      <h1>Mrok oswojony</h1>
+      <p>Mówiąc o tym, że powinniśmy bardziej doceniać polskich artystów, instynktownie myślimy o Matejce, Witkacym i innych wielkich nazwiskach.</p>
+      <p class="big">Tymczasem wszyscy znacie Lilę Gejderich. Ale czy kiedykolwiek przyjrzeliście się jej twórczości i pracy?</p>
+      <p>Może właśnie teraz jest dobry moment, by zapytać ją, jaki sens włożyła w swoje obrazy.</p>
+      <p>Pisząc, że często nie dostrzegamy i nie doceniamy tego, co nasze, miałam na myśli właśnie to.</p>
+      <nav class="nav" aria-label="Nawigacja między miesiącami">
+        <a href="#wrzesien">← Wrzesień</a>
+        <a href="#listopad">Listopad →</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LISTOPAD · MELANCHOLIA ============ -->
+<style>
+#listopad{--hb:#1b1410;--hi:#f1e6d6;--hm:#b9a894;--hl:#3a2c22;--acc:#d9603f;--soft:#b5d39a;--cb:rgba(27,20,16,.95);--shade:rgba(18,13,10,.76)}
+#listopad .hero{background:linear-gradient(90deg,rgba(27,20,16,.82),rgba(27,20,16,0) 60%),linear-gradient(0deg,rgba(27,20,16,.8),transparent 50%)}
+</style>
+<section id="listopad" class="room hall" aria-label="Listopad – Jacek Malczewski, Melancholia">
+  <div class="stage" aria-hidden="true"></div>
+  <div class="steps">
+    <header class="hero">
+      <p class="m">Listopad · Jacek Malczewski</p>
+      <h1>Melancholia</h1>
+      <p class="full">Prolog. Widzenie. Wiek ostatni w Polsce</p>
+      <p class="meta">1890–1894 · olej na płótnie · 139 × 240 cm · Fundacja im. Raczyńskich przy Muzeum Narodowym w Poznaniu</p>
+      <p class="hint"><i></i>Przewiń, a lampa poprowadzi Cię po obrazie</p>
+    </header>
+  </div>
+  <section class="prose">
+    <div class="in">
+      <h2>Cały wiek w jednej pracowni</h2>
+      <p>Jacek Malczewski urodził się w 1854 roku w Radomiu i wychował w duchu patriotyzmu. Kochał romantyczną poezję, zwłaszcza Słowackiego. Jest dziś nazywany ojcem polskiego symbolizmu.</p>
+      <p>„Melancholię” malował przez cztery lata. To obraz programowy, manifest, którym artysta ogłosił swój zwrot ku symbolizmowi. Jej pełny tytuł brzmi: „Prolog. Widzenie. Wiek ostatni w Polsce”.</p>
+      <p>Malczewski nie odtwarza tu konkretnej bitwy ani wydarzenia, jak robił to Matejko. Przenosi całe stulecie polskiej historii – zabory, powstania, zesłania – do jednej pracowni malarskiej, w przestrzeń zawieszoną między jawą a snem.</p>
+    </div>
+  </section>
+  <div class="tour"></div>
+  <section class="prose">
+    <div class="in">
+      <h2>Wiek po wieku</h2>
+      <p>Badacze zgodnie przyznają, że „Melancholia” wciąż nie została zinterpretowana do końca. Można ją czytać jako obraz stanu ducha narodu po utracie niepodległości – apatii, która stała się zagrożeniem dla tożsamości. Można też jako alegorię samej twórczości: artysty, z którego wyobraźni wylewa się historia.</p>
+      <p>W 1900 roku obraz pokazano na Wystawie Światowej w Paryżu. Dziś należy do Fundacji im. Raczyńskich i można go oglądać w Muzeum Narodowym w Poznaniu.</p>
+      <p>Malczewski malował go w latach dziewięćdziesiątych XIX wieku. Polska odzyskała niepodległość w listopadzie 1918 roku – niecałe ćwierć wieku później. Malarz tego doczekał.</p>
+      <dl class="facts">
+        <dt>Autor</dt><dd>Jacek Malczewski (1854–1929)</dd>
+        <dt>Lata</dt><dd>1890–1894</dd>
+        <dt>Technika</dt><dd>olej na płótnie, 139 × 240 cm</dd>
+        <dt>Gdzie zobaczyć</dt><dd>Muzeum Narodowe w Poznaniu</dd>
+      </dl>
+      <nav class="nav" aria-label="Nawigacja między miesiącami">
+        <a href="#pazdziernik">← Październik</a>
+        <a href="#grudzien">Grudzień →</a>
+      </nav>
+    </div>
+  </section>
+</section>
+
+<!-- ============ GRUDZIEŃ · LONELY ============ -->
+<style>
+#grudzien{--hb:#16152a;--hi:#efeef6;--hm:#a9a7c4;--hl:#2c2a48;--acc:#f3d77a;--soft:#c9c4ff;--cb:rgba(22,21,42,.95);--shade:rgba(14,13,28,.74)}
+#grudzien .hero{background:linear-gradient(90deg,rgba(22,21,42,.8),rgba(22,21,42,0) 60%),linear-gradient(0deg,rgba(22,21,42,.8),transparent 50%)}
+#grudzien .mine{margin-top:2em;padding:22px 24px;border:1px solid var(--hl);background:rgba(243,215,122,.05)}
+#grudzien .mine .lbl{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--acc);font-size:20px;margin:0 0 8px}
+</style>
+<section id="grudzien" class="room hall" aria-label="Grudzień – Joanna Karpowicz, Lonely">
+  <div class="stage" aria-hidden="true"></div>
+  <div class="steps">
+    <header class="hero">
+      <p class="m">Grudzień · Joanna Karpowicz</p>
+      <h1>Lonely</h1>
+      <p class="full">Zimowa noc, pusty peron i ktoś, kto czeka</p>
+      <p class="meta">2023 · akryl na papierze · 29,7 × 42 cm · z cyklu „Anubis”</p>
+      <p class="hint"><i></i>Przewiń, a lampa poprowadzi Cię po obrazie</p>
+    </header>
+  </div>
+  <section class="prose">
+    <div class="in">
+      <h2>Bóg, który odprowadza</h2>
+      <p>Joanna Karpowicz urodziła się w 1976 roku w Krakowie, gdzie studiowała malarstwo w Akademii Sztuk Pięknych. Jest malarką, ilustratorką i autorką komiksów. W 2025 roku została ambasadorką ilustratorów targów BolognaBookPlus.</p>
+      <p>Od 2012 roku maluje cykl, którego bohaterem jest Anubis – starożytny egipski bóg z głową szakala. W wierzeniach Egipcjan bezpiecznie przeprowadzał zmarłych na drugą stronę i towarzyszył ludziom w chwilach przejścia.</p>
+      <p>U Karpowicz Anubis żyje jednak zwyczajnym życiem: ogląda książki na wystawach, jada ramen, podróżuje, spaceruje z psem. Najczęściej jest sam albo stoi gdzieś z boku i wygląda, jakby na kogoś czekał.</p>
+    </div>
+  </section>
+  <div class="tour"></div>
+  <section class="prose">
+    <div class="in">
+      <h2>Gdy jeszcze nic się nie dzieje</h2>
+      <p>Joanna Karpowicz przyznaje, że jej ulubioną chwilą jest ta, „gdy jeszcze nic się nie dzieje” – moment tuż przed.</p>
+      <p>Anubis jest przewodnikiem w chwilach przejścia. A grudzień to właśnie taki czas: koniec jednego roku i próg następnego. Najdłuższe noce, po których dni znów zaczynają rosnąć.</p>
+      <p>To obraz o sile i nadziei. O tym, że nawet w najciemniejszą noc pali się latarnia, a czasem nawet bóg musi poczekać na swój tramwaj. Stoi wyprostowany, cierpliwy, pewny, że to, na co czeka, nadjedzie.</p>
+      <p>Za chwilę nastanie poranek, przyjdą światło i ruch. Ale teraz jest ten moment, gdy można się zastanowić. Gdy jeszcze nic się nie dzieje – i można po prostu wyluzować się i poczekać.</p>
+      <dl class="facts">
+        <dt>Autorka</dt><dd>Joanna Karpowicz (ur. 1976)</dd>
+        <dt>Rok</dt><dd>2023</dd>
+        <dt>Technika</dt><dd>akryl na papierze, 29,7 × 42 cm</dd>
+        <dt>Cykl</dt><dd>„Anubis”</dd>
+      </dl>
+      <nav class="nav" aria-label="Nawigacja między miesiącami">
+        <a href="#listopad">← Listopad</a>
+        <a href="#start">Wróć na początek →</a>
+      </nav>
+    </div>
+  </section>
+</section>
+
+<script>
+{
+const months=['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
+
+/* ---------- SALE: dane ---------- */
+/* cx, cy – środek szczegółu w ułamkach obrazu; z – zbliżenie względem widoku całości; r – promień lampy; side – po której stronie karta */
+const rooms={
+ styczen:{img:'stanczyk.jpg',W:2576,H:1916,sub:'Jan Matejko · Stańczyk',tb:'#120c0a',th:'#b3261e',ts:'#e9b9a8',details:[
+  {cx:.46,cy:.27,z:3.4,r:.17,t:'Jedyny, który nie tańczy',p:[
+   'Stańczyk zapada się w zbyt dużym fotelu. Nogi wyciągnięte, dłonie splecione, czapka z dzwoneczkami opadła. Jego wzrok nie jest skierowany na nic konkretnego – patrzy w głąb siebie.',
+   'Przyjrzyj się twarzy: to rysy samego Matejki. Malarz użyczył błaznowi swojej twarzy i robił to później jeszcze nie raz. <em>Stańczyk stał się jego alter ego – tym, który widzi i rozumie.</em>']},
+  {cx:.25,cy:.48,z:3.2,r:.2,t:'List na stole',p:[
+   'Na stole, przy oknie, leżą rozłożone dokumenty z pieczęcią, częściowo przykryte chustką. To one przyniosły złą wiadomość – tradycyjnie odczytuje się ją jako wieść o utracie Smoleńska.',
+   'Na jednej z kartek widnieje napis odczytywany jako <em>„Sammogitia A.D. 1533”</em>, czyli Żmudź, rok 1533. Według jednej z interpretacji chodzi o bunt szlachty żmudzkiej, który osłabił próbę odzyskania Smoleńska.']},
+  {cx:.065,cy:.16,z:3.6,r:.15,t:'Kometa nad Wawelem',p:[
+   'W lewym górnym rogu, za oknem, nocne niebo. Na jego tle rysuje się sylwetka katedry wawelskiej – miejsca koronacji polskich królów.',
+   'Nad nią przecina niebo kometa. Kronikarz Marcin Bielski pisał o komecie z 1533 roku, że płonęła długo na północy i uważano ją za szkodliwą dla krajów północnych. <em>To zła wróżba wpisana w pejzaż.</em>']},
+  {cx:.9,cy:.33,z:2.4,r:.26,side:'left',t:'Bal za drzwiami',p:[
+   'Po prawej stronie, w rozświetlonej czerwienią sali, trwa bal na dworze królowej Bony. Dworzanie tańczą i flirtują – nic nie wiedzą albo nie chcą wiedzieć.',
+   'Matejko świadomie łączy czasy: Bona przybyła do Krakowa dopiero cztery lata po upadku Smoleńska, a sama scena nie jest historycznie udokumentowana. <em>To nie kronika, lecz przypowieść.</em> Zwróć uwagę na małą postać niosącą lutnię.']},
+  {cx:.735,cy:.84,z:4.2,r:.13,side:'left',t:'Porzucona marotka',p:[
+   'Na dywanie leży marotka – błazeńskie berło zakończone rzeźbioną główką, karykaturą właściciela. To znak jego zawodu, symbol błazeństwa.',
+   'Stańczyk ją odrzucił. <em>Tego wieczoru nie ma w nim nic z błazna</em> – zostaje tylko człowiek, który myśli o losie kraju.']},
+  {full:1,side:'left',t:'Światło i ciemność',p:[
+   'Kompozycję rozpinają dwa źródła światła: zimne okno z kometą po lewej i rozgrzana sala balowa po prawej. Pomiędzy nimi – w półmroku – siedzi Stańczyk.',
+   'Czerwień jego stroju jest najjaśniejszą plamą w ciemnej komnacie. <em>Błazen w kolorze alarmu.</em>']}
+ ]},
+ luty:{img:'szal.jpg',W:2150,H:2576,sub:'Władysław Podkowiński · Szał uniesień',tb:'#17110a',th:'#8a6420',ts:'#e6c98a',cuts:true,details:[
+  {cx:.33,cy:.125,z:3,r:.16,t:'Apokaliptyczna bestia',p:[
+   'Łeb konia wygięty w spazmie, wytrzeszczone oko, piana na pysku. Kazimierz Przerwa-Tetmajer pisał o kobiecie na <em>„jakiejś apokaliptycznej bestii rzuconej w chaos”</em>.',
+   'W dawnej ikonografii nieokiełznany koń był emblematem ślepej żądzy. Tu nie ma uzdy ani siodła – nic, co mogłoby go zatrzymać.']},
+  {cx:.45,cy:.24,z:2.8,r:.15,t:'Zamknięte oczy',p:[
+   'Kobieta obejmuje szyję zwierzęcia i przywiera do niego całym ciałem. Ma zamknięte oczy – nie ucieka i nie walczy, poddaje się pędowi.',
+   'Krytycy porównywali ją do Amazonki, do Wenus, do Ledy; inni widzieli w obrazie aluzję do Europy porwanej przez Zeusa. <em>Namiętność silniejsza niż wola i rozum.</em>']},
+  {cx:.56,cy:.2,z:2.6,r:.2,t:'Ogień i grzywa',p:[
+   'Rude włosy kobiety rozsypują się i przechodzą w czarną grzywę konia – trudno powiedzieć, gdzie kończy się jedno, a zaczyna drugie.',
+   'Złoto włosów to najcieplejsze miejsce obrazu. <em>Kobieta i bestia stapiają się w jeden kształt.</em>']},
+  {cx:.2,cy:.42,z:2.1,r:.24,t:'Skok w ciemność',p:[
+   'Pod kopytami nie ma ziemi. Koń wyskakuje z jasnej, mglistej przestrzeni po lewej i wpada w ciemność, która zajmuje prawie połowę płótna.',
+   'Jeden z krytyków pisał – jeszcze zanim stało się to, co miało się stać – że ten szał graniczy z <em>szałem niszczycielskim, zabójczym lub samobójczym</em>.']},
+  {cx:.47,cy:.3,z:2.2,r:.24,cut:'cutting',t:'Rankiem 24 kwietnia',p:[
+   'Wystawa miała się właśnie kończyć. Wczesnym rankiem Podkowiński przyszedł do Zachęty, ustawił schodki, wspiął się na nie i zaczął ciąć płótno nożem – spokojnie, jakby kładł kilka pociągnięć pędzlem.',
+   'Cięć było szesnaście. Dwanaście z nich trafiło w postać kobiety. <em>Zaczął od twarzy.</em>'],note:'Linie na ilustracji są poglądowe – nie odwzorowują dokładnych miejsc cięć.'},
+  {cx:.42,cy:.32,z:1.5,r:.34,cut:'scarred',t:'Dlaczego?',p:[
+   'Sam malarz mówił o tym niejasno. Że jego rozczarowanie było „całkiem indywidualne”. Że to było silniejsze od niego, a rozdzierane płótno brzmiało jak krzyk.',
+   'Według wspomnień z epoki rodzina kobiety, którą Podkowiński nieszczęśliwie kochał, rozpoznała jej rysy na obrazie i potępiła malarza. <em>Plotka o Ewie Kotarbińskiej wróciła z nożem w ręku.</em>']},
+  {full:1,cut:'scarred',t:'Blizny',p:[
+   'Za zniszczony obraz ktoś zaproponował około tysiąca rubli, ale Podkowiński odmówił naprawy – nie chciał na nim zarabiać.',
+   'Płótno odrestaurował później Witold Urbański. Ślady cięć są jednak widoczne do dziś – właśnie tam, gdzie namalowana jest kobieta.']}
+ ]} ,
+ marzec:{img:'bociany.jpg',W:2576,H:1961,sub:'Józef Chełmoński · Bociany',tb:'#2f5f74',th:'#a04a2a',ts:'#cfe3ea',details:[
+  {cx:.33,cy:.1,z:2,r:.32,t:'Klucz na niebie',p:[
+   'Bociany lecą półkolem, rozciągniętym kluczem przez całą górę płótna. Niebo zajmuje ponad połowę obrazu – to ono jest tu sceną.',
+   'Krytyk Mieczysław Sterling pisał w 1914 roku, że sedno obrazu nie leży w kompozycji ani w harmonii barw, lecz w motywie prawie „niemalarskim”: <em>w zadumie ludzi z uniesionymi głowami wobec półkola odlatujących ptaków</em>.']},
+  {cx:.51,cy:.44,z:3.2,r:.14,t:'Oracz',p:[
+   'Twarz wysmagana słońcem i wiatrem, rozwichrzone włosy, oczy wpatrzone w górę. To nie jest wyidealizowany chłop z sielanki.',
+   'Chełmoński maluje go bez upiększeń – i właśnie dlatego ta chwila zachwytu jest tak prawdziwa. <em>Człowiek ciężkiej pracy, który na moment zapomniał o pracy.</em>']},
+  {cx:.42,cy:.74,z:2.3,r:.2,t:'Przerwana łyżka',p:[
+   'Oracz i jego mały syn usiedli na południowy posiłek. Na kolanach dwojak – podwójny gliniany garnek – w ręce łyżka. Kapelusz rzucony na trawę.',
+   'Łyżka zatrzymała się w pół drogi do ust. Spójrz też na bose, ubłocone stopy, prosto z zaoranej ziemi. <em>Obiad może poczekać.</em>']},
+  {cx:.67,cy:.37,z:3,r:.15,side:'left',t:'Chłopiec',p:[
+   'Syn stoi obok ojca, z głową odrzuconą do tyłu tak mocno, że prawie traci równowagę. Biała koszula, zielony pas, czapka zsuwająca się z głowy.',
+   'Ojciec patrzy z zadumą, chłopiec – z czystym zachwytem. <em>Dwa pokolenia, ten sam gest.</em>']},
+  {cx:.235,cy:.46,z:3.2,r:.15,t:'Gniazdo na topoli',p:[
+   'Na horyzoncie rząd strzechą krytych chałup, a nad nimi samotna topola z bocianim gniazdem na szczycie.',
+   'Bociany nie są tu przybyszami z daleka. <em>Mieszkają we wsi razem z ludźmi</em> – co roku na tym samym drzewie.']},
+  {cx:.82,cy:.53,z:2.6,r:.18,side:'left',t:'Woły i pług',p:[
+   'Po prawej, na świeżo zaoranym polu, czekają dwa rude woły zaprzęgnięte do pługu. Praca stanęła w połowie bruzdy.',
+   'To właśnie orka mówi nam, jaka może być pora roku. <em>Ale czy na pewno?</em>']},
+  {full:1,side:'left',t:'Wiosna czy jesień?',p:[
+   'Większość z nas widzi tu wiosnę: bociany wracają, a orka zaczyna nowy rok na polu. Tak też opisywano obraz w muzeum – jako wiosenny widok w południe.',
+   'Są jednak tacy, którzy widzą tu wczesną jesień: klucz ptaków odlatuje, trawa jest spalona słońcem, a rumianek na łące nie kwitnie przed końcem maja, gdy bociany są już dawno w Polsce. <em>Zdecyduj sam – Chełmoński nie podpowiada.</em>']}
+ ]} ,
+ kwiecien:{img:'tecza.jpg',W:1000,H:839,sub:'Rafał Olbiński · Tęcza II',tb:'#1f4e8c',th:'#c2410c',ts:'#d6e4f5',details:[
+  {cx:.525,cy:.565,z:2.4,r:.13,t:'Człowiek w garniturze',p:[
+   'Na szczycie drabiny stoi mężczyzna w ciemnym garniturze, z wiadrem farby w jednej ręce i pędzlem w drugiej. Ani malarski fartuch, ani roboczy kombinezon – strój urzędnika.',
+   'Taki bezimienny pan w garniturze często pojawia się w świecie surrealistów. <em>Zwykły człowiek, który robi rzecz niezwykłą.</em>']},
+  {cx:.565,cy:.5,z:2.6,r:.1,t:'Mokra farba',p:[
+   'Przyjrzyj się końcówce pędzla: tęcza zaczyna się dokładnie tam, gdzie dotyka go włosie. Niebieski pas jest jeszcze świeży, jakby farba nie zdążyła wyschnąć.',
+   'To nie zjawisko optyczne, tylko robota. <em>Tęczę ktoś właśnie maluje – pas po pasie.</em>']},
+  {cx:.46,cy:.33,z:1.8,r:.24,t:'Łuk, który się rozmywa',p:[
+   'Im dalej od pędzla, tym tęcza staje się bardziej miękka, a jej początek po lewej rozpływa się w błękicie.',
+   'Czy to farba blednie? Czy malarz zaczął od mgiełki i dopiero teraz kładzie mocny kolor? <em>Olbiński zostawia nam to pytanie.</em>']},
+  {cx:.52,cy:.8,z:2.2,r:.16,t:'Drabina do nieba',p:[
+   'Drabina jest nieprawdopodobnie wysoka i cienka, rozstawiona jak malarska drabinka, której nogi ktoś związał sznurkiem w połowie wysokości.',
+   'Wznosi się ponad dachy miasta, w samą chmurę. <em>Żeby sięgnąć tęczy, trzeba się wspiąć – i trochę zaryzykować.</em>']},
+  {cx:.5,cy:.9,z:1.6,r:.3,t:'Miasto pod chmurami',p:[
+   'Na dole wąski pas miasta: gotyckie wieże, zielone hełmy, ceglane mury i czerwone dachy. Panorama jest drobna i dokładna jak na dawnej rycinie.',
+   'Ludzie w tym mieście nie widzą, kto maluje im tęczę.']},
+  {cx:.8,cy:.4,z:1.7,r:.25,side:'left',t:'Realizm formy',p:[
+   'Chmury są namalowane z akademicką precyzją – miękkie, kłębiaste, z cieniem i światłem jak u dawnych mistrzów.',
+   'Na tym polega metoda Olbińskiego: <em>wszystko wygląda prawdziwie, tylko sens jest niemożliwy</em>. Realizm formy łączy się z surrealizmem treści.']}
+ ]} ,
+ maj:{img:'erozja.jpg',W:2328,H:2084,sub:'Jacek Yerka · Erozja',tb:'#3a2418',th:'#b5562c',ts:'#e9c99a',details:[
+  {cx:.47,cy:.52,z:1.7,r:.3,t:'Sieć ścieżek',p:[
+   'Przez środek obrazu płyną dziesiątki jasnych dróżek. Rozwidlają się, łączą, znów rozchodzą – jak rzeka w delcie albo żyły na dłoni.',
+   'Wzdłuż nich ziemia zapadła się w głębokie kaniony z cegły. <em>To ścieżki wyżłobiły miasto, a nie miasto wytyczyło ścieżki.</em>']},
+  {cx:.62,cy:.65,z:3,r:.14,side:'left',t:'Zatopione wieże',p:[
+   'Spójrz na ciemny, cebulasty hełm wieży i spiczaste dachy baszt. Wyrastają z dna wąwozów, a ich szczyty sięgają ledwie poziomu drogi.',
+   'Kiedyś były najwyższymi punktami miasta. <em>Teraz to my patrzymy na nie z góry.</em>']},
+  {cx:.09,cy:.62,z:2.6,r:.16,t:'Drzewa na basztach',p:[
+   'Na szczytach okrągłych baszt rosną kępy zieleni, a z nich strzelają w niebo nieprawdopodobnie smukłe drzewa o złotych liściach.',
+   'Ustawione w szpaler prowadzą wzrok aż po horyzont. <em>Natura spokojnie zajmuje to, co zbudował człowiek.</em>']},
+  {cx:.22,cy:.33,z:2.4,r:.18,t:'Stare miasto',p:[
+   'W głębi rozciąga się gęste miasto: czerwone dachówki, szachulcowe ściany, gotyckie wieże i kopuły.',
+   'Yerka mówi, że gdy maluje architekturę, przed oczami ma fragmenty toruńskiej starówki – <em>także te dziewiętnastowieczne, z podwórkami w ruinie</em>.']},
+  {cx:.61,cy:.12,z:3.4,r:.13,side:'left',t:'Droga w niebo',p:[
+   'Wszystkie ścieżki zbiegają się w jedną, która wspina się przez miasto aż na sam horyzont.',
+   'A tam cienka biała wstążka unosi się dalej, prosto w chmury, ku czemuś, co ledwie widać. <em>Dokąd prowadzi?</em>']},
+  {cx:.45,cy:.92,z:1.9,r:.22,t:'Ścieżki do nas',p:[
+   'Na pierwszym planie dróżki rozchodzą się szeroko i wybiegają poza krawędź obrazu – prosto w stronę patrzącego.',
+   'Jakby każda z nich czekała na kogoś, kto nią pójdzie.']},
+  {full:1,side:'left',t:'Erozja',p:[
+   'Erozja to powolne niszczenie i żłobienie skał przez wodę, wiatr i czas. Tutaj pracę rzeki wykonują ludzkie kroki: tysiące przejść, codziennych dróg, wydeptanych ścieżek.',
+   'Można w tym widzieć smutek – miasto się zapada. Można też nadzieję – <em>każdy, kto idzie, zostawia ślad</em>. Yerka nie mówi, które odczytanie jest właściwe.']}
+ ]} ,
+ czerwiec:{img:'fryne.jpg',W:2187,H:1100,sub:'Henryk Siemiradzki · Fryne',tb:'#1d5fa8',th:'#b4532a',ts:'#d7e6f5',details:[
+  {cx:.51,cy:.42,z:2.6,r:.13,t:'Fryne',p:[
+   'W samym środku, w cieniu białego parasola, stoi Fryne. Unosi ręce do włosów, które właśnie rozpuszcza. Płaszcz już zsunęła z ramion.',
+   'Jej ciało jest najjaśniejszym miejscem obrazu – jasne jak marmur. <em>Wokół niej zatrzymuje się całe święto.</em>']},
+  {cx:.53,cy:.73,z:2.6,r:.14,t:'Ostatnie przygotowania',p:[
+   'Służące krzątają się wokół Fryne: jedna zdejmuje jej sandał, inne podtrzymują szaty i włosy. Bose stopy stoją na lamparciej skórze, a stopnie przykrywa wzorzysty dywan.',
+   'Za chwilę Fryne zejdzie po schodach do morza. <em>Siemiradzki zatrzymuje czas tuż przed tym, o czym opowiada legenda.</em>']},
+  {cx:.17,cy:.5,z:2.2,r:.2,t:'Spojrzenia',p:[
+   'Po lewej stronie tłoczą się mężczyźni: pasterz z kosturem, brodacz osłaniający oczy przed słońcem, młodzieniec w wieńcu laurowym, starcy, muzycy z lirą.',
+   'Każdy patrzy w tę samą stronę. <em>Obraz jest w równym stopniu o patrzeniu, co o pięknie.</em>']},
+  {cx:.87,cy:.12,z:2.4,r:.16,side:'left',t:'Świątynia Posejdona',p:[
+   'Na wzgórzu wznosi się dorycka świątynia z kolumnadą, a przed nią posąg siedzącego boga z boginią. W tympanonie Posejdon pędzi rydwanem ciągniętym przez morskie konie.',
+   'Badacze zauważają, że to wizja, nie rekonstrukcja: świątynia bardziej przypomina świątynie z Sycylii i południa Italii, a w czasach Fryne w Eleusis takiej świątyni Posejdona w ogóle nie było.']},
+  {cx:.69,cy:.16,z:2.8,r:.12,side:'left',t:'Relief na cokole',p:[
+   'Na wielkim marmurowym cokole pod drzewem wyrzeźbiony jest Tryton porywający nereidę – morskie bóstwa z orszaku Posejdona.',
+   'Siemiradzki wzorował się na antycznych rzeźbach i sarkofagach z Muzeów Watykańskich, malowidłach z Pompejów i greckich wazach. <em>Każdy kamień ma tu swój archeologiczny pierwowzór.</em>']},
+  {cx:.73,cy:.32,z:2.2,r:.17,side:'left',t:'Procesja',p:[
+   'Po prawej szykuje się uroczysty pochód. Uczestnicy niosą małe kapliczki – w jednej popiersie Ateny, w drugiej Heliosa – a w głębi podnosi się posąg Posejdona z trójzębem.',
+   'Mężczyzna w białej tunice wznosi rękę, jakby dawał znak do rozpoczęcia. Święto trwa, a mimo to wszyscy patrzą w jedno miejsce.']},
+  {cx:.17,cy:.16,z:2.6,r:.13,t:'Trójnóg z kwiatami',p:[
+   'Na białej kolumnie po lewej stoi złoty trójnóg, przybrany kwiatami i palmowymi liśćmi. Młodzieniec dokłada jeszcze girlandę.',
+   'Na trójnogu widnieje relief z Hermesem, Demeter i Persefoną – boginiami, z którymi Eleusis było związane od wieków.']},
+  {cx:.03,cy:.73,z:3.4,r:.1,t:'Amfora',p:[
+   'W lewym dolnym rogu dziewczyna niesie na głowie czerwonofigurową amforę. Malarz umieścił na niej Triptolemosa – herosa z Eleusis, który według mitu nauczył ludzi uprawy zboża.',
+   'To jeden z drobiazgów, które łatwo przeoczyć na płótnie szerokim na prawie osiem metrów.']},
+  {full:1,t:'Grecja, której nie widział',p:[
+   'Siemiradzki nigdy nie był w Grecji. Ten świat zbudował z książek, rycin Piranesiego, fotografii, antycznych rzeźb, a pozowali mu modele i krajobrazy współczesnej Italii.',
+   'Krytycy zarzucali mu, że postać Fryne „niewolniczo” skopiował z antycznego posągu Afrodyty. Nie zaprzeczał – mówił, że chciał uchwycić rzeźbiarskie piękno, które uwielbiali starożytni Grecy.']}
+ ]} ,
+ lipiec:{img:'wianki.jpg',W:860,H:683,sub:'Zofia Stryjeńska · Wianki',tb:'#0d1a2a',th:'#f07a45',ts:'#f5d36b',details:[
+  {cx:.27,cy:.5,z:1.9,r:.22,t:'Panna nad wodą',p:[
+   'Na pierwszym planie, na samym brzegu, przysiadła dziewczyna w białej koszuli, czerwonej spódnicy i koralach. W dłoniach trzyma wianek, który za chwilę puści na wodę.',
+   'Ma przymknięte oczy i lekki uśmiech. To noc świętojańska – najkrótsza noc w roku, czas wróżb o miłości.']},
+  {cx:.215,cy:.76,z:3,r:.12,t:'Wianek ze świecami',p:[
+   'Wianki plotło się z ziół i kwiatów, a w środku umieszczało zapalone świece. Potem puszczało się je z nurtem rzeki.',
+   'Wróżba była prosta: jeśli wianek płynął wartko i wyłowił go kawaler – zapowiadało to rychły ślub. Jeśli utknął w szuwarach, ślub miał się opóźnić. Jeśli zatonął – nie wróżyło to zmiany stanu cywilnego.']},
+  {cx:.1,cy:.7,z:2.6,r:.15,t:'Światełka na rzece',p:[
+   'Po lewej, na ciemnej wodzie, płyną już inne wianki i małe światełka świec.',
+   'Istniała też mniej znana wróżba: <em>jeśli dwa wianki połączyły się na wodzie, oznaczało to trwałą przyjaźń dziewcząt, które je uplotły.</em>']},
+  {cx:.67,cy:.4,z:2,r:.2,side:'left',t:'Druga dziewczyna',p:[
+   'Obok biegnie druga panna, z żółtą chustą rozwianą nad głową. Przyciska do siebie gałązki i wianek, a jej spódnica faluje jak skrzydło.',
+   'Stryjeńska uwielbiała ruch i rytm – zainteresowała się nimi jeszcze podczas studiów w Monachium. Tu wszystko jest w biegu: tkaniny, włosy, gałęzie.']},
+  {cx:.84,cy:.17,z:2.8,r:.13,side:'left',t:'Kawalerowie',p:[
+   'W prawym górnym rogu, zza zarośli, wyglądają dwaj chłopcy w kapeluszu i wysokiej czapce.',
+   'To oni będą czekać w dole rzeki, żeby wyłowić wianek wybranej dziewczyny. <em>Kto wyłowi, ten – według wróżby – zostanie jej wybrankiem.</em>']},
+  {cx:.38,cy:.28,z:2.8,r:.13,t:'Cień pod wierzbą',p:[
+   'Za pniem starej, ogłowionej wierzby majaczy ciemna sylwetka mężczyzny w kapeluszu – ledwie zarys, sam cień.',
+   'Noc świętojańska była nocą magii i tajemnic. <em>Nie wszystko, co dzieje się nad wodą, widać w świetle świec.</em>']},
+  {cx:.3,cy:.1,z:3,r:.14,t:'Zamek na wzgórzu',p:[
+   'W głębi, nad zakolem rzeki, rysuje się w zmierzchu sylwetka zamku z wieżami.',
+   'Tytuł mówi, że to Wisła – a krakowskie Wianki od dawna odbywają się w zakolu rzeki, pod Wawelem. Stryjeńska urodziła się w Krakowie.']},
+  {full:1,t:'Art déco i folklor',p:[
+   'Płaskie plamy czystego koloru, zdecydowane kontury, stylizowane fale i gałęzie – to rozpoznawalny język Stryjeńskiej.',
+   'Ludowy obrzęd opowiedziany jest tu nowoczesną, dekoracyjną formą. <em>Właśnie za to połączenie świat pokochał jej sztukę.</em>']}
+ ]} ,
+ sierpien:{img:'scythe.jpg',W:2576,H:1794,sub:'Jakub Różalski · 1920 – Scythe',tb:'#1f2321',th:'#e05a4f',ts:'#e8cf8a',details:[
+  {cx:.2,cy:.72,z:2,r:.22,t:'Żniwa',p:[
+   'Na pierwszym planie trwa praca: kobiety w kolorowych chustach i pasiastych spódnicach zbierają zboże, wiążą snopy, układają je w kopy.',
+   'Pochylone plecy, ręce pełne kłosów. <em>Plon trzeba zebrać, bez względu na to, co dzieje się dookoła.</em>']},
+  {cx:.07,cy:.58,z:3,r:.12,t:'Kosy',p:[
+   'Na zboczu po lewej mężczyźni w białych koszulach koszą zboże. Kosa – po angielsku „scythe” – dała tytuł obrazowi i całej grze.',
+   'W polskiej historii kosa była nie tylko narzędziem. Kosynierzy, chłopi z kosami osadzonymi na sztorc, walczyli u boku Kościuszki pod Racławicami w 1794 roku.']},
+  {cx:.68,cy:.76,z:2.4,r:.15,side:'left',t:'Para na skraju pola',p:[
+   'Po prawej stoi para: kobieta z koszykiem i mężczyzna w lnianej koszuli, z kosą opartą o ziemię. Przerwali pracę i patrzą.',
+   'Widzimy ich od tyłu – stoimy razem z nimi i patrzymy na to samo. <em>Jak marcowi oracz i chłopiec, tylko że zamiast ptaków nad polem przechodzi wojna.</em>']},
+  {cx:.46,cy:.6,z:2.6,r:.14,t:'Ułani',p:[
+   'Przez pole przejeżdżają jeźdźcy z lancami i biało-czerwonymi proporczykami. Jeden z nich wskazuje coś ręką w oddali.',
+   'Kawaleria była w 1920 roku wciąż ważną siłą polskiej armii. W świecie Różalskiego jedzie ramię w ramię ze stalowymi maszynami.']},
+  {cx:.8,cy:.42,z:2.1,r:.2,side:'left',t:'Stalowy olbrzym',p:[
+   'Z prawej strony nadchodzi ogromna maszyna krocząca na mechanicznych nogach. Z kominów bucha czarny dym, na burcie widnieje orzeł, a na szczycie powiewa biało-czerwona flaga. Na górze stoi żołnierz i wskazuje kierunek.',
+   'To nie futurystyczny robot, lecz maszyna z epoki pary i nitów – <em>ciężka, brudna, jakby zbudowana w warsztacie kowala.</em>']},
+  {cx:.26,cy:.47,z:2.3,r:.18,t:'Burza na horyzoncie',p:[
+   'W głębi kolejne maszyny, a jedna z nich strzela – widać błysk i obłoczek dymu. Za nimi ciągną długie szeregi kawalerii z czerwonymi proporcami.',
+   'Wszystko tonie w szarej mgle i ciężkich chmurach. <em>Wojna jest tuż obok, ale jeszcze nie tutaj.</em>']},
+  {full:1,side:'left',t:'Dwa światy',p:[
+   'Obraz dzieli się na dwie warstwy: z przodu ciepłe złoto zboża, czerwień chust, życie toczące się swoim rytmem; z tyłu szarość, dym i stal.',
+   'Różalski nie mówi, kto zwycięży. Pokazuje chwilę, w której codzienność i historia spotykają się na jednym polu.']}
+ ]} ,
+ wrzesien:{img:'smok.jpg',W:1300,H:697,sub:'Grzegorz Rutkowski · Dragon Valley',tb:'#141922',th:'#f0a050',ts:'#9fcbff',details:[
+  {cx:.38,cy:.22,z:1.5,r:.3,t:'Skrzydła',p:[
+   'Ogromne, błoniaste skrzydła smoka zajmują prawie całą górną część obrazu i wychodzą poza jego krawędź.',
+   'Prześwituje przez nie zachodzące słońce, podświetlając każdą żyłkę. <em>Kadr jest za mały, by pomieścić całe zwierzę.</em>']},
+  {cx:.43,cy:.53,z:3,r:.13,t:'Łeb smoka',p:[
+   'Smok szybuje nisko, z łbem pochylonym w dół, wypatrując czegoś w dolinie. Łuski na karku są ostre jak skalne grzbiety dookoła.',
+   'Ogon zatacza w powietrzu wielki łuk, który prowadzi wzrok przez cały obraz – od lewej krawędzi aż do urwiska.']},
+  {cx:.665,cy:.59,z:3.6,r:.1,side:'left',t:'Mag na urwisku',p:[
+   'Na krawędzi skały stoi samotna postać w kapeluszu i długim płaszczu, który szarpie wiatr. Wznosi kostur zakończony niebieskim, magicznym światłem.',
+   'To jedyne zimne światło w tej złotej scenie. <em>Malutki człowiek naprzeciw olbrzyma – i wcale się nie cofa.</em>']},
+  {cx:.62,cy:.85,z:2.6,r:.15,side:'left',t:'Kruszejąca skała',p:[
+   'Spod urwiska odrywają się kamienie i spadają w przepaść. Może to podmuch smoczych skrzydeł, a może sama skała nie wytrzymuje.',
+   'Ten drobny szczegół dodaje obrazowi ruchu i napięcia: <em>chwila jest zatrzymana, ale świat wciąż się porusza.</em>']},
+  {cx:.15,cy:.29,z:2.2,r:.18,t:'Złota godzina',p:[
+   'Po lewej, zza strzelistej skały, przebija się zachodzące słońce. Ciepłe światło rozlewa się po chmurach i ośnieżonych szczytach.',
+   'Rutkowski często wybiera właśnie ten moment dnia – złotą godzinę, gdy cienie są długie, a każdy kontur świeci.']},
+  {cx:.85,cy:.28,z:2,r:.2,side:'left',t:'Morze chmur',p:[
+   'Po prawej piętrzą się postrzępione górskie szczyty, a niżej wszystko tonie w kłębach chmur i mgły.',
+   'Im dalej, tym kolory są bledsze i bardziej niebieskie. To perspektywa powietrzna, którą stosowali już malarze renesansu.']},
+  {cx:.4,cy:.86,z:2.6,r:.16,t:'Dolina w dole',p:[
+   'Daleko w dole, pod chmurami, prześwituje dolina, a przez nią wije się cienka droga.',
+   'Ten skrawek ziemi pokazuje skalę całej sceny: <em>smok i mag są wysoko ponad światem ludzi.</em>']},
+  {full:1,side:'left',t:'Spotkanie',p:[
+   'Kompozycja opiera się na dwóch postaciach: ogromnym smoku po lewej i maleńkim magu po prawej. Pomiędzy nimi – przepaść, chmury i światło.',
+   'Nie wiadomo, czy to walka, czy pożegnanie. Rutkowski zostawia tę historię niedopowiedzianą.']}
+ ]} ,
+ pazdziernik:{static:true,sub:'Lilia Gejderich · Mrok oswojony',tb:'#1f2433',th:'#b5525a',ts:'#e9c4c7'},
+ listopad:{img:'melancholia.jpg',W:1661,H:975,sub:'Jacek Malczewski · Melancholia',tb:'#1b1410',th:'#d9603f',ts:'#b5d39a',details:[
+  {cx:.04,cy:.3,z:3.2,r:.11,t:'Malarz przy sztaludze',p:[
+   'W lewym górnym rogu, w półmroku, siedzi tyłem malarz pochylony nad płótnem. Łatwo go przeoczyć, a to od niego wszystko się zaczyna.',
+   'Z obrazu, który maluje, wylewa się na pracownię chaotyczny tłum postaci. <em>Historia rodzi się z wyobraźni artysty.</em>']},
+  {cx:.12,cy:.38,z:2.6,r:.14,t:'Dzieci',p:[
+   'Na początku tej fali są dzieci – jasnowłose, z otwartymi buziami, jakby dopiero się obudziły. Niektóre już trzymają w rękach broń.',
+   'Pokolenie, które od najmłodszych lat dorasta w cieniu walki o wolność.']},
+  {cx:.42,cy:.2,z:2.2,r:.18,t:'Kosy i sztandary',p:[
+   'Dalej młodzi mężczyźni w zrywie: kosy osadzone na sztorc, bagnety, szable, czerwony sztandar. Wśród nich powstańcy, kosynierzy, żołnierze napoleońscy, księża.',
+   'Ich ciała pędzą do przodu z ogromną energią. <em>To XIX wiek zrywów i powstań – jeden po drugim.</em>']},
+  {cx:.36,cy:.74,z:2.2,r:.18,t:'Upadek',p:[
+   'W środku obrazu fala się łamie. Postacie padają na posadzkę, przewracają się jedna na drugą. Widać skute ręce, kajdany, klepsydrę.',
+   'Zrywy, które kończyły się klęską, więzieniem i zesłaniem. <em>Tłum wciąż płynie, ale już nie biegnie – raczej się wlecze.</em>']},
+  {cx:.6,cy:.47,z:2.6,r:.13,t:'Skrzypce i książki',p:[
+   'Nie wszyscy niosą broń. Jeden mężczyzna ściska skrzypce, inni księgi, pędzle, klepsydry.',
+   'Obok walki zbrojnej toczy się inna – o przetrwanie kultury, muzyki, słowa. <em>Sztuka też była sposobem walki o Polskę.</em>']},
+  {cx:.72,cy:.26,z:2.4,r:.15,side:'left',t:'Starcy przy oknie',p:[
+   'Po prawej, u celu wędrówki, zostają już tylko zgarbieni starcy. Wyciągają ręce ku oknu, wspinają się na parapet.',
+   'Dzieci z lewej strony obrazu doszły tu jako starzy ludzie. <em>Cały wiek przeszedł przez tę pracownię w kilku krokach.</em>']},
+  {cx:.88,cy:.28,z:3.2,r:.11,side:'left',t:'Postać w czerni',p:[
+   'Przy otwartym oknie siedzi niewielka, skulona postać w czarnej szacie. To tytułowa Melancholia – łatwo ją przeoczyć, a jest najważniejszym symbolem obrazu.',
+   'Odczytuje się ją jako stan ducha narodu po utracie niepodległości: zniechęcenie i apatię, które zagradzają drogę ku światłu.']},
+  {cx:.85,cy:.93,z:3,r:.11,side:'left',t:'Narzędzia malarza',p:[
+   'W prawym dolnym rogu, na blacie, leżą pędzle i tubki farb. Tuż obok podpis artysty.',
+   'Przypominają, że wszystko, co widzimy, to wciąż obraz – <em>widzenie malarza, a nie kronika.</em>']},
+  {full:1,side:'left',t:'Za oknem',p:[
+   'Za szybą świeci słońce, zieleni się ogród. To jedyne miejsce w obrazie pełne spokoju i świeżego powietrza – przestrzeń, którą odczytuje się jako wolność.',
+   'Tłum płynie ku niej przez całe płótno, od lewej do prawej, od dzieciństwa do starości. Jednak przez okno nikt jeszcze nie przeszedł.']}
+ ]},
+ grudzien:{img:'lonely.jpg',W:1024,H:719,sub:'Joanna Karpowicz · Lonely',tb:'#16152a',th:'#6b5fb5',ts:'#f3d77a',details:[
+  {cx:.51,cy:.66,z:2.4,r:.14,t:'Anubis na peronie',p:[
+   'Na skraju peronu stoi wysoka postać w ciemnym płaszczu, z rękami w kieszeniach. Ma głowę szakala – to Anubis, bohater całego cyklu.',
+   'Stoi nieruchomo, spokojnie, zwrócony w stronę torów. <em>Nie widać w nim niepokoju, tylko cierpliwość.</em>']},
+  {cx:.375,cy:.35,z:3.4,r:.1,t:'Znak na tablicy',p:[
+   'Tam, gdzie zwykle wyświetla się rozkład jazdy, na ciemnej tablicy widnieje jeden znak: ankh.',
+   'W starożytnym Egipcie ankh był symbolem życia – często nazywa się go „kluczem życia”. <em>Zamiast godziny odjazdu: obietnica życia.</em>']},
+  {cx:.34,cy:.58,z:2.2,r:.18,t:'Rozświetlona wiata',p:[
+   'Przystanek jest najjaśniejszym miejscem obrazu. Biała wiata świeci w ciemności jak latarnia, a światło rozlewa się złotymi plamami po śniegu.',
+   'Pośrodku zimowej nocy jest miejsce, w którym można się schronić.']},
+  {cx:.15,cy:.21,z:2.6,r:.15,t:'Latarnia',p:[
+   'Nad peronem świeci latarnia. Jej ciepłe, żółte światło przebija się przez gęsto padający śnieg.',
+   'Karpowicz maluje akrylem na papierze, a tekstura papieru prześwituje przez farbę – jak ziarno starej fotografii.']},
+  {cx:.6,cy:.64,z:3.4,r:.1,side:'left',t:'Tramwaj w oddali',p:[
+   'Daleko, tam gdzie tory znikają między drzewami, jarzą się czerwone światła tramwaju, który właśnie odjeżdża w przeciwną stronę.',
+   'To nie był jego tramwaj. <em>Na swój trzeba jeszcze chwilę poczekać.</em>']},
+  {full:1,side:'left',t:'Cisza przed',p:[
+   'Fiolet nocy, biel śniegu, złoto latarni. Wszystko jest ciche i zatrzymane – jakby świat na chwilę wstrzymał oddech.']}
+ ]}
+};
+
+
+
+/* ---------- miesiące na stronie startowej ---------- */
+document.getElementById('months').innerHTML=months.map((m,i)=>{
+  const id=Object.keys(rooms)[i];const r=id&&rooms[id];
+  return r?`<li><a href="#${id}" style="--tb:${r.tb};--th:${r.th};--ts:${r.ts}"><span class="n">${m}</span><span class="s">${r.sub} →</span></a></li>`
+          :`<li><span class="n">${m}</span><span class="s">Sala otworzy się wkrótce</span></li>`}).join('');
+
+/* ---------- ilustracja cięć (poglądowa) ---------- */
+function cutsSVG(W,H){
+  const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(1894);
+  const zones=[[.43,.2,.47,.24],[.4,.22,.52,.36],[.46,.34,.55,.46]];
+  const out=[];
+  for(let i=0;i<16;i++){
+    let x,y;
+    if(i<12){const z=zones[i<3?0:i<9?1:2];x=z[0]+rnd()*(z[2]-z[0]);y=z[1]+rnd()*(z[3]-z[1]);}
+    else{const o=[[.36,.17],[.27,.34],[.62,.26],[.33,.5]][i-12];x=o[0];y=o[1];}
+    const a=(-60+rnd()*120)*Math.PI/180,l=(.035+rnd()*.05)*W;
+    const x1=x*W-Math.cos(a)*l/2,y1=y*H-Math.sin(a)*l/2,x2=x*W+Math.cos(a)*l/2,y2=y*H+Math.sin(a)*l/2;
+    out.push(`<line pathLength="1" x1="${x1|0}" y1="${y1|0}" x2="${x2|0}" y2="${y2|0}" style="transition-delay:${(i*.2).toFixed(2)}s"/>`);
+  }
+  return `<svg class="cuts" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${out.join('')}</svg>`;
+}
+
+/* ---------- silnik sali ---------- */
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function stageHTML(r,withCuts){
+  return `<div class="cam"><img src="${r.img}" alt="" width="${r.W}" height="${r.H}" decoding="async">${withCuts?cutsSVG(r.W,r.H)+'<div class="flash"></div>':''}</div><div class="lamp"></div><div class="veil"></div>`;
+}
+function frame(st,r,d){
+  const vw=innerWidth,vh=st.clientHeight||innerHeight,mob=vw<=760,W=r.W,H=r.H,port=H>W;
+  const cam=st.querySelector('.cam'),lamp=st.querySelector('.lamp'),veil=st.querySelector('.veil');
+  cam.style.width=W+'px';cam.style.height=H+'px';
+  const contain=Math.min(vw/W,vh/H),cover=Math.max(vw/W,vh/H);
+  let k,fx,fy;
+  if(d.full){
+    if(port){k=mob?vw/W*1.05:contain*.98;fx=mob?vw/2:(d.side==='left'?vw*.66:vw*.38);if(d.hero&&!mob)fx=vw*.66;fy=mob?vh*.36:vh/2;}
+    else{k=mob?Math.max(contain,vh*.62/H):cover*1.02;fx=vw/2;fy=mob?vh*.36:vh/2;}
+    cam.style.transform=`translate(${fx-W*k/2}px,${fy-H*k/2}px) scale(${k})`;
+    lamp.style.opacity=0;veil.style.opacity=1;return;
+  }
+  k=Math.max(contain*d.z*(mob?1.25:1),port?contain:cover*.9,mob&&!port?1.5*vh/H:0);
+  fx=mob?vw/2:(d.side==='left'?vw*.62:vw*.38);
+  fy=mob?vh*.32:vh/2;
+  let tx=fx-d.cx*W*k,ty=fy-d.cy*H*k;
+  if(W*k>vw)tx=Math.min(0,Math.max(vw-W*k,tx));
+  if(H*k>vh)ty=Math.min(0,Math.max(vh-H*k,ty));
+  cam.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;
+  lamp.style.setProperty('--x',tx+d.cx*W*k+'px');lamp.style.setProperty('--y',ty+d.cy*H*k+'px');
+  lamp.style.setProperty('--r',Math.max(mob?130:90,d.r*W*k*.5)+'px');
+  lamp.style.opacity=1;veil.style.opacity=.4;
+}
+
+const live={};
+Object.entries(rooms).forEach(([id,r])=>{
+  if(r.static)return;
+  const el=document.getElementById(id);
+  const top=el.querySelector('.stage');top.innerHTML=stageHTML(r,false);
+  const tour=el.querySelector('.tour');tour.style.position='relative';
+  tour.innerHTML=`<div class="stage" aria-hidden="true">${stageHTML(r,r.cuts)}</div><div class="steps">${r.details.map((d,i)=>`
+   <section class="step${d.side==='left'?' left':''}" data-i="${i}"><div class="card"><div class="no">Szczegół ${i+1} z ${r.details.length}</div><h3>${d.t}</h3>${d.p.map(x=>`<p>${x}</p>`).join('')}${d.note?`<small>${d.note}</small>`:''}</div></section>`).join('')}</div>`;
+  const st2=tour.querySelector('.stage');
+  const dots=document.createElement('nav');dots.className='dots';dots.setAttribute('aria-label','Szczegóły obrazu');
+  dots.innerHTML=r.details.map((d,i)=>`<button type="button" aria-label="${d.t}" data-i="${i}"></button>`).join('');
+  el.append(dots);
+  const S={el,r,top,st2,dots,cur:{full:1}};live[id]=S;
+  el.querySelectorAll('img').forEach(im=>{const go=()=>{im.parentElement.classList.add('ready');layout(S)};im.complete?go():im.addEventListener('load',go)});
+  dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)tour.querySelector(`[data-i="${b.dataset.i}"]`).scrollIntoView({behavior:reduce?'auto':'smooth'})});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const i=+e.target.dataset.i,d=r.details[i];
+    tour.querySelectorAll('.step').forEach(s=>s.classList.toggle('act',s===e.target));
+    dots.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i));
+    S.cur=d;frame(st2,r,d);
+    st2.classList.toggle('cutting',d.cut==='cutting');
+    st2.classList.toggle('scarred',d.cut==='scarred');
+  }),{rootMargin:'-35% 0px -35% 0px'});
+  tour.querySelectorAll('.step').forEach(s=>io.observe(s));
+  const dio=new IntersectionObserver(es=>es.forEach(e=>dots.classList.toggle('on',e.isIntersecting)));
+  dio.observe(tour.querySelector('.steps'));
+});
+function layout(S){frame(S.top,S.r,{full:1,hero:1});frame(S.st2,S.r,S.cur)}
+addEventListener('resize',()=>Object.values(live).forEach(layout));
+
+/* ---------- trasy ---------- */
+function route(){
+  const h=location.hash.slice(1);
+  const id=rooms[h]?h:'start';
+  document.querySelectorAll('.room').forEach(r=>r.classList.toggle('on',r.id===id));
+  scrollTo(0,0);
+  if(live[id])requestAnimationFrame(()=>layout(live[id]));
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
